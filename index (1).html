@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eFutbol - Tarayıcı Futbol Oyunu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ANA MENÜ -->
+<div id="mainMenu" class="screen active">
+  <div class="menu-bg">
+    <div class="grass-texture"></div>
+    <div class="spotlight"></div>
+  </div>
+  <div class="menu-content">
+    <div class="logo-area">
+      <div class="logo-icon">⚽</div>
+      <h1 class="game-title">eFUTBOL</h1>
+      <p class="game-sub">Tarayıcı Futbol Deneyimi</p>
+    </div>
+    <div class="menu-buttons">
+      <button class="btn-main" onclick="showTeamSelect()">🎮 Oyuna Başla</button>
+      <button class="btn-main" onclick="showHowToPlay()">📖 Nasıl Oynanır</button>
+    </div>
+    <div class="menu-footer">v1.0 — Klavye ile oyna</div>
+  </div>
+</div>
+
+<!-- TAKIM SEÇİMİ -->
+<div id="teamSelect" class="screen">
+  <div class="ts-bg"></div>
+  <div class="ts-content">
+    <h2 class="ts-title">Takımını Seç</h2>
+    <div class="teams-grid" id="teamsGrid"></div>
+    <div class="ts-vs">
+      <div class="ts-chosen" id="chosenTeam">
+        <div class="chosen-badge" id="chosenBadge">?</div>
+        <div class="chosen-name" id="chosenName">Takım Seç</div>
+      </div>
+      <div class="vs-text">VS</div>
+      <div class="ts-chosen">
+        <div class="chosen-badge">🤖</div>
+        <div class="chosen-name">Bilgisayar</div>
+      </div>
+    </div>
+    <button class="btn-main" id="startGameBtn" onclick="startGame()" disabled>⚽ Maça Başla!</button>
+    <button class="btn-secondary" onclick="showScreen('mainMenu')">← Geri</button>
+  </div>
+</div>
+
+<!-- NASIL OYNANIR -->
+<div id="howToPlay" class="screen">
+  <div class="htp-content">
+    <h2>Nasıl Oynanır?</h2>
+    <div class="controls-grid">
+      <div class="ctrl-card">
+        <div class="ctrl-key">← → ↑ ↓</div>
+        <div class="ctrl-desc">Oyuncuyu hareket ettir</div>
+      </div>
+      <div class="ctrl-card">
+        <div class="ctrl-key">SPACE</div>
+        <div class="ctrl-desc">Şut çek / Pas ver</div>
+      </div>
+      <div class="ctrl-card">
+        <div class="ctrl-key">Z</div>
+        <div class="ctrl-desc">Sprint (hızlı koş)</div>
+      </div>
+      <div class="ctrl-card">
+        <div class="ctrl-key">X</div>
+        <div class="ctrl-desc">Kaleci olarak engelle</div>
+      </div>
+    </div>
+    <p class="htp-note">Topa yaklaştığında otomatik kontrol alırsın. Rakip kaleye şut çekerek gol at!</p>
+    <button class="btn-main" onclick="showScreen('mainMenu')">← Menüye Dön</button>
+  </div>
+</div>
+
+<!-- OYUN ALANI -->
+<div id="gameScreen" class="screen">
+  <div class="hud">
+    <div class="hud-team" id="hudHome">
+      <span class="hud-badge" id="hudHomeBadge"></span>
+      <span class="hud-tname" id="hudHomeName">Ev</span>
+      <span class="hud-score" id="scoreHome">0</span>
+    </div>
+    <div class="hud-center">
+      <div class="hud-time" id="gameTime">90:00</div>
+      <div class="hud-half" id="gameHalf">1. Devre</div>
+    </div>
+    <div class="hud-team">
+      <span class="hud-score" id="scoreAway">0</span>
+      <span class="hud-tname">CPU</span>
+      <span class="hud-badge">🤖</span>
+    </div>
+  </div>
+
+  <div class="field-wrap">
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+    <div class="field-msg" id="fieldMsg"></div>
+  </div>
+
+  <div class="game-controls">
+    <button class="btn-pause" id="pauseBtn" onclick="togglePause()">⏸ Duraklat</button>
+    <button class="btn-secondary" onclick="endGame()">🚪 Çık</button>
+  </div>
+</div>
+
+<!-- MAÇ SONU -->
+<div id="resultScreen" class="screen">
+  <div class="result-content">
+    <div class="result-trophy" id="resultTrophy">🏆</div>
+    <h2 class="result-title" id="resultTitle">Maç Bitti!</h2>
+    <div class="result-score" id="resultScore">0 - 0</div>
+    <div class="result-teams" id="resultTeams"></div>
+    <div class="result-stats" id="resultStats"></div>
+    <button class="btn-main" onclick="showTeamSelect()">🔄 Tekrar Oyna</button>
+    <button class="btn-secondary" onclick="showScreen('mainMenu')">🏠 Ana Menü</button>
+  </div>
+</div>
+
+<script src="teams.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
